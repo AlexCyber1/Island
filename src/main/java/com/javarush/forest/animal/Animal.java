@@ -2,9 +2,15 @@ package com.javarush.forest.animal;
 
 import com.javarush.forest.model.Island;
 import com.javarush.forest.model.Location;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 
+@Data
+@NoArgsConstructor
+@Slf4j
 public abstract class Animal {
     protected double weight;
     protected double maxSatiety;
