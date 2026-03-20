@@ -21,10 +21,10 @@ public abstract class Animal {
     // Map probability eating
     protected Map<Class<? extends Animal>, Integer> eatingProbability;
 
-    public Animal(double weight, double maxSatiety, double currentSatiety) {
+    public Animal(double weight, double maxSatiety) {
         this.weight = weight;
         this.maxSatiety = maxSatiety;
-        this.currentSatiety = currentSatiety;
+        this.currentSatiety = maxSatiety;
     }
 
     // eat, move, reproduce

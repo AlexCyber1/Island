@@ -16,7 +16,7 @@ public class Wolf extends Animal {
     private static final Map<Class<? extends Animal>, Integer> EATING = Map.of();
 
     public Wolf() {
-        super(WEIGHT, MAX_SATIETY, 0);
+        super(WEIGHT, MAX_SATIETY);
         this.eatingProbability = EATING;
     }
 
