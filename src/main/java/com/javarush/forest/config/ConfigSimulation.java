@@ -12,10 +12,22 @@ public class ConfigSimulation {
     private int islandHeight;
 
     // Populations
-    private int initialWolves;
-    private int initialBears;
-    private int initialRabbit;
+    private int initialBoar;
+    private int initialBuffalo;
+    private int initialCaterpillar;
     private int initialDeer;
+    private int initialDuck;
+    private int initialGoat;
+    private int initialHorse;
+    private int initialMouse;
+    private int initialRabbit;
+    private int initialSheep;
+
+    private int initialBears;
+    private int initialBoas;
+    private int initialEagles;
+    private int initialFoxes;
+    private int initialWolves;
 
     // Quantity plant behind 1 tact
     private int plantPerSell;
