@@ -38,22 +38,37 @@ public class App {
                 .tickDurationMs(1000)
                 .build();
 
-        SimulationSimple simulation = new SimulationSimple(config);
-        simulation.initialize();
 
-        log.info("Начало симуляции");
+        MultithreadedSimulation sim = new MultithreadedSimulation(config);
+
+        sim.initialize();
+        sim.start();
 
         try {
-            simulation.run(SIMPLE_SIMULATION_TICKS);
+            Thread.sleep(10000); // 10 секунд работает
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
 
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        sim.stop();
+
+
+//        SimulationSimple simulation = new SimulationSimple(config);
+//        simulation.initialize();
+//
+//        log.info("Начало симуляции");
+//
+//        try {
+//            simulation.run(SIMPLE_SIMULATION_TICKS);
+//        } catch (InterruptedException e) {
+//            throw new RuntimeException(e);
+//        }
+//
+//        try {
+//            Thread.sleep(3000);
+//        } catch (InterruptedException e) {
+//            throw new RuntimeException(e);
+//        }
 
 
         log.info("Работа Симуляции завершена!");

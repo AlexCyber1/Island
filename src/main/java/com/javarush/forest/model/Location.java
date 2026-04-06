@@ -5,29 +5,30 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Location {
 
     @Getter
-    private final List<Animal> animals = new ArrayList<>();
-
+    private final List<Animal> animals = new CopyOnWriteArrayList<>();
     @Getter
     private final List<Plant> plants = new ArrayList<>();
 
-    public void addAnimal(Animal animal) {
+    public synchronized void addAnimal(Animal animal) {
         animals.add(animal);
+        animal.setCurrentLocation(this);
     }
 
-    public void removeAnimal(Animal animal) {
+    public synchronized void removeAnimal(Animal animal) {
         animals.remove(animal);
+        animal.setCurrentLocation(null);
     }
 
-    public void addPlant(Plant plant) {
+    public synchronized void addPlant(Plant plant) {
         plants.add(plant);
     }
 
-    // single-threaded remove
-    public Plant removePlant() {
+    public synchronized Plant removePlant() {
         if (!plants.isEmpty()) {
             return plants.remove(plants.size() - 1);
         }
